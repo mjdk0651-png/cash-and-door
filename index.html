@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08294b">
+<meta name="description" content="Cash & Door — bilingual cash delivery app prototype for PIA Housing Society, Karachi.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Cash & Door</title>
+<style>
+:root{--navy:#08294b;--navy2:#0d3b63;--green:#18a84a;--green2:#087d35;--ink:#10243a;--muted:#64748b;--line:#e4eaf0;--bg:#f3f7fa;--white:#fff;--shadow:0 10px 28px #0b294512}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);position:relative;padding-bottom:88px}
+header{height:68px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0b29450c}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:20px;letter-spacing:-.7px;color:var(--navy)}.brand b{color:var(--green)}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:20px}
+.header-actions{display:flex;gap:8px;align-items:center}.lang{border:1px solid var(--line);background:#f7fafc;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--navy)}
+main{padding:16px}.hero{background:linear-gradient(125deg,#08294b,#0d426a);color:white;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:28px solid #ffffff10;border-radius:50%;right:-65px;top:-65px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#b9d3e8;font-weight:800}.hero h1{font-size:26px;line-height:1.15;margin:10px 0 7px;max-width:280px}.hero p{margin:0;color:#d7e5f0;font-size:14px;line-height:1.5;max-width:270px}.hero .urdu{font-size:18px;margin-top:8px}
+.hero-icon{position:absolute;right:18px;bottom:17px;font-size:65px;opacity:.95}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:14px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 5px;color:var(--navy)}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.amount{border:1px solid #d8e0e8;background:#fff;border-radius:12px;padding:12px 5px;font-weight:800;color:var(--navy);font-size:14px}.amount.active{background:#e9f8ee;border:2px solid var(--green);color:#087d35;padding:11px 4px}
+.field-label{display:block;font-size:13px;font-weight:750;margin:15px 0 7px}.field{width:100%;border:1px solid #d7e0e8;border-radius:12px;padding:13px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:9px}.row>*{flex:1}.btn{border:0;border-radius:13px;background:var(--green);color:#fff;padding:14px 16px;font-weight:850;box-shadow:0 5px 12px #18a84a25}.btn:active{transform:translateY(1px)}.btn.secondary{background:#eaf1f6;color:var(--navy);box-shadow:none}.btn.dark{background:var(--navy)}.btn.full{width:100%;margin-top:15px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.info{background:#edf5fa;border-radius:13px;padding:12px 8px;text-align:center}.info strong{display:block;font-size:12px;color:var(--navy)}.info span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 8px}.section-title h2{font-size:17px;margin:0}.text-link{color:var(--green2);font-weight:800;font-size:12px;border:0;background:none}
+.notice{padding:12px;border-radius:12px;background:#fff8e7;color:#805b13;font-size:12px;line-height:1.5;margin-top:14px;border:1px solid #f4e4b9}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));z-index:6}
+.nav{border:0;background:none;color:#8291a1;font-size:10px;font-weight:700;padding:5px 0}.nav .ico{display:block;font-size:21px;margin-bottom:3px}.nav.active{color:var(--green2)}
+.page{display:none}.page.active{display:block}
+.order-step{display:flex;gap:10px;align-items:center;margin:12px 0;padding:12px;background:#f6fafc;border-radius:12px}.num{width:27px;height:27px;border-radius:50%;background:#e4f5e9;color:#087d35;display:grid;place-items:center;font-weight:850}
+.status{display:inline-block;padding:6px 10px;border-radius:30px;background:#fff3d9;color:#93640b;font-size:11px;font-weight:800}
+.empty{text-align:center;padding:36px 15px;color:var(--muted)}.empty .big{font-size:42px}
+.list-item{border:1px solid var(--line);border-radius:14px;background:white;padding:14px;margin-top:10px}
+.list-item strong{color:var(--navy)}.list-item small{display:block;color:var(--muted);margin-top:5px}
+.faq{border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.faq b{display:block;margin-bottom:5px;color:var(--navy)}
+.profile-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.toast{position:fixed;left:50%;bottom:94px;transform:translate(-50%,20px);opacity:0;background:#10243a;color:#fff;padding:12px 17px;border-radius:12px;font-size:13px;z-index:10;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#8492a1;font-size:10px;padding:22px 10px}
+.rtl{direction:rtl;text-align:right}.rtl .hero h1,.rtl .hero p{margin-left:0}.rtl .hero-icon{right:auto;left:18px}.rtl .section-title{flex-direction:row-reverse}.rtl .row{flex-direction:row-reverse}
+@media(min-width:600px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden;min-height:850px;box-shadow:0 15px 60px #0b29451a}.bottom{bottom:18px;border-radius:0 0 24px 24px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header>
+ <div class="brand"><div class="logo">₹</div><span>Cash &amp; <b>Door</b></span></div>
+ <div class="header-actions"><button class="lang" id="langBtn">اردو</button><button class="lang" id="roleBtn">Demo ▾</button></div>
+</header>
+<main>
+<section class="page active" id="homePage">
+ <div class="hero">
+  <div class="eyebrow" data-en="PIA HOUSING SOCIETY · KARACHI" data-ur="پی آئی اے ہاؤسنگ سوسائٹی · کراچی">PIA HOUSING SOCIETY · KARACHI</div>
+  <h1 data-en="Cash, delivered to your door." data-ur="نقدی، آپ کے دروازے پر۔">Cash, delivered to your door.</h1>
+  <p data-en="A simple way to request a cash delivery." data-ur="گھر بیٹھے نقد رقم منگوانے کا آسان طریقہ۔">A simple way to request a cash delivery.</p>
+  <p class="urdu" lang="ur">نقدی اب آپ کے دروازے پر!</p><div class="hero-icon">🚪</div>
+ </div>
+ <div class="card">
+  <h2 data-en="Need cash?" data-ur="نقد رقم چاہیے؟">Need cash?</h2>
+  <p class="sub" data-en="Choose an amount to begin your demo request." data-ur="اپنی آزمائشی درخواست کے لیے رقم منتخب کریں۔">Choose an amount to begin your demo request.</p>
+  <div class="amounts" id="amounts">
+   <button class="amount" data-value="1000">Rs. 1,000</button><button class="amount" data-value="2000">Rs. 2,000</button><button class="amount active" data-value="5000">Rs. 5,000</button><button class="amount" data-value="10000">Rs. 10,000</button><button class="amount" data-value="20000">Rs. 20,000</button><button class="amount" data-value="other" data-en="Other amount" data-ur="دیگر رقم">Other amount</button>
+  </div>
+  <label class="field-label" data-en="Delivery address" data-ur="ڈیلیوری کا پتہ">Delivery address</label>
+  <input class="field" id="address" value="PIA Housing Society, Karachi" aria-label="Delivery address">
+  <div class="row" style="margin-top:9px"><button class="btn secondary" id="locBtn" data-en="◎ Use my location" data-ur="◎ میرا مقام معلوم کریں">◎ Use my location</button></div>
+  <div class="info-grid">
+   <div class="info"><strong data-en="Fee: to be confirmed" data-ur="فیس: بعد میں طے ہوگی">Fee: to be confirmed</strong><span data-en="Delivery fee" data-ur="ڈیلیوری فیس">Delivery fee</span></div>
+   <div class="info"><strong data-en="Shown at launch" data-ur="آغاز پر بتایا جائے گا">Shown at launch</strong><span data-en="Estimated time" data-ur="متوقع وقت">Estimated time</span></div>
+   <div class="info"><strong data-en="Compliance pending" data-ur="قانونی منظوری زیرِانتظار">Compliance pending</strong><span data-en="Service status" data-ur="سروس کی حیثیت">Service status</span></div>
+  </div>
+  <button class="btn full" id="orderBtn" data-en="CONTINUE (DEMO ONLY) →" data-ur="جاری رکھیں (صرف آزمائشی) ←">CONTINUE (DEMO ONLY) →</button>
+  <div class="notice" data-en="Prototype only. No cash orders, payments, card processing or real deliveries are enabled." data-ur="یہ صرف نمونہ ہے۔ نقد رقم کے آرڈر، ادائیگی، کارڈ پروسیسنگ یا حقیقی ڈیلیوری فعال نہیں۔">Prototype only. No cash orders, payments, card processing or real deliveries are enabled.</div>
+ </div>
+ <div class="section-title"><h2 data-en="How it works" data-ur="طریقۂ کار">How it works</h2></div>
+ <div class="card" style="margin-top:0">
+  <div class="order-step"><div class="num">1</div><span data-en="Choose the amount you need." data-ur="اپنی مطلوبہ رقم منتخب کریں۔">Choose the amount you need.</span></div>
+  <div class="order-step"><div class="num">2</div><span data-en="Enter your delivery location." data-ur="اپنا ڈیلیوری کا پتہ درج کریں۔">Enter your delivery location.</span></div>
+  <div class="order-step"><div class="num">3</div><span data-en="Confirm only after the service is officially approved." data-ur="سروس کی باضابطہ منظوری کے بعد ہی آرڈر کی تصدیق ہوگی۔">Confirm only after the service is officially approved.</span></div>
+ </div>
+</section>
+
+<section class="page" id="ordersPage">
+ <div class="section-title"><h2 data-en="My orders" data-ur="میرے آرڈرز">My orders</h2></div>
+ <div id="ordersList" class="empty"><div class="big">🧾</div><b data-en="No demo requests yet" data-ur="ابھی کوئی آزمائشی درخواست نہیں">No demo requests yet</b><p data-en="Your sample requests will appear here." data-ur="آپ کی آزمائشی درخواستیں یہاں نظر آئیں گی۔">Your sample requests will appear here.</p></div>
+</section>
+
+<section class="page" id="helpPage">
+ <div class="section-title"><h2 data-en="Help & support" data-ur="مدد اور معاونت">Help & support</h2></div>
+ <div class="card">
+  <div class="faq"><b data-en="Is Cash & Door live?" data-ur="کیا Cash & Door سروس شروع ہو چکی ہے؟">Is Cash & Door live?</b><span data-en="No. This is a design prototype. The service will start only after required approvals and operational arrangements." data-ur="نہیں۔ یہ صرف ڈیزائن کا نمونہ ہے۔ ضروری منظوریوں اور انتظامات کے بعد ہی سروس شروع ہوگی۔">No. This is a design prototype. The service will start only after required approvals and operational arrangements.</span></div>
+  <div class="faq"><b data-en="Can I pay by card here?" data-ur="کیا یہاں کارڈ سے ادائیگی کر سکتا ہوں؟">Can I pay by card here?</b><span data-en="No payment method is connected or enabled in this prototype." data-ur="اس نمونے میں ادائیگی کا کوئی طریقہ منسلک یا فعال نہیں ہے۔">No payment method is connected or enabled in this prototype.</span></div>
+  <div class="faq"><b data-en="Which area is planned first?" data-ur="ابتدائی طور پر کون سا علاقہ منتخب کیا گیا ہے؟">Which area is planned first?</b><span>PIA Housing Society, Karachi.</span></div>
+ </div>
+ <div class="card"><h2 data-en="Contact" data-ur="رابطہ">Contact</h2><p class="sub" data-en="Business contact details will be added before the pilot." data-ur="آزمائشی آغاز سے پہلے کاروباری رابطے کی تفصیلات شامل کی جائیں گی۔">Business contact details will be added before the pilot.</p></div>
+</section>
+
+<section class="page" id="accountPage">
+ <div class="section-title"><h2 data-en="Account" data-ur="اکاؤنٹ">Account</h2></div>
+ <div class="card">
+  <div class="profile-row"><span data-en="Name" data-ur="نام">Name</span><b data-en="Demo customer" data-ur="آزمائشی صارف">Demo customer</b></div>
+  <div class="profile-row"><span data-en="Phone" data-ur="فون">Phone</span><b>Not connected</b></div>
+  <div class="profile-row"><span data-en="Service area" data-ur="سروس کا علاقہ">Service area</span><b>PIA Housing Society</b></div>
+  <div class="profile-row"><span data-en="Language" data-ur="زبان">Language</span><b id="langLabel">English</b></div>
+  <button class="btn secondary full" id="installBtn" style="display:none" data-en="Install app" data-ur="ایپ انسٹال کریں">Install app</button>
+ </div>
+ <div class="notice" data-en="This demo does not collect personal or payment information." data-ur="یہ آزمائشی ایپ ذاتی یا ادائیگی کی معلومات جمع نہیں کرتی۔">This demo does not collect personal or payment information.</div>
+</section>
+
+<section class="page" id="riderPage">
+ <div class="section-title"><h2 data-en="Rider demo" data-ur="رائیڈر ڈیمو">Rider demo</h2></div>
+ <div class="card"><span class="status">DEMO · NO LIVE JOBS</span><h2 style="margin-top:12px" data-en="Delivery dashboard" data-ur="ڈیلیوری ڈیش بورڈ">Delivery dashboard</h2><p class="sub" data-en="This screen is reserved for authorized delivery staff after launch." data-ur="یہ اسکرین آغاز کے بعد مجاز ڈیلیوری عملے کے لیے ہوگی۔">This screen is reserved for authorized delivery staff after launch.</p><div class="empty"><div class="big">🛵</div><b data-en="No assigned deliveries" data-ur="کوئی ڈیلیوری مقرر نہیں">No assigned deliveries</b></div></div>
+</section>
+
+<section class="page" id="adminPage">
+ <div class="section-title"><h2 data-en="Admin demo" data-ur="ایڈمن ڈیمو">Admin demo</h2></div>
+ <div class="card"><span class="status">DEMO · SAMPLE DATA ONLY</span><h2 style="margin-top:12px" data-en="Operations overview" data-ur="آپریشنز کا جائزہ">Operations overview</h2><div class="info-grid"><div class="info"><strong>0</strong><span data-en="Requests" data-ur="درخواستیں">Requests</span></div><div class="info"><strong>0</strong><span data-en="Riders" data-ur="رائیڈرز">Riders</span></div><div class="info"><strong>OFF</strong><span data-en="Payments" data-ur="ادائیگیاں">Payments</span></div></div><p class="sub" style="margin-top:16px" data-en="Real customer data, cash balances and financial reporting will require a secured backend and approved operating model." data-ur="حقیقی صارفین کے ڈیٹا، نقد بیلنس اور مالی رپورٹس کے لیے محفوظ بیک اینڈ اور منظور شدہ عملی نظام درکار ہوگا۔">Real customer data, cash balances and financial reporting will require a secured backend and approved operating model.</p></div>
+</section>
+<footer>Cash &amp; Door · Prototype v1.0 · Karachi</footer>
+</main>
+<nav class="bottom" aria-label="Main navigation">
+ <button class="nav active" data-page="homePage"><span class="ico">⌂</span><span data-en="Home" data-ur="ہوم">Home</span></button>
+ <button class="nav" data-page="ordersPage"><span class="ico">▤</span><span data-en="Orders" data-ur="آرڈرز">Orders</span></button>
+ <button class="nav" data-page="helpPage"><span class="ico">?</span><span data-en="Help" data-ur="مدد">Help</span></button>
+ <button class="nav" data-page="accountPage"><span class="ico">◉</span><span data-en="Account" data-ur="اکاؤنٹ">Account</span></button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+let lang='en', selected='5000', deferredInstall=null, demoRequests=[];
+const $=s=>document.querySelector(s);
+function tr(en,ur){return lang==='ur'?ur:en}
+function setLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+ $('#app').classList.toggle('rtl',lang==='ur');
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en});
+ $('#langBtn').textContent=lang==='en'?'اردو':'English';$('#langLabel').textContent=lang==='en'?'English':'اردو';
+}
+$('#langBtn').onclick=()=>{lang=lang==='en'?'ur':'en';setLang()};
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+document.querySelectorAll('.amount').forEach(b=>b.onclick=()=>{document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active'));b.classList.add('active');selected=b.dataset.value;if(selected==='other'){let v=prompt(tr('Enter amount in PKR (demo only)','رقم درج کریں (صرف آزمائشی)'));if(v&&/^\d+$/.test(v)&&+v>0)selected=String(Math.min(+v,50000));else{selected='5000';document.querySelector('[data-value="5000"]').classList.add('active')}}});
+$('#locBtn').onclick=()=>toast(tr('Location access is not connected in this prototype.','اس نمونے میں مقام معلوم کرنے کی سہولت منسلک نہیں۔'));
+$('#orderBtn').onclick=()=>{let addr=$('#address').value.trim();if(!addr){toast(tr('Please enter a delivery address.','ڈیلیوری کا پتہ درج کریں۔'));return}toast(tr('Demo only: no order was sent and no payment was taken.','صرف آزمائشی: کوئی آرڈر نہیں بھیجا گیا اور ادائیگی نہیں لی گئی۔'));demoRequests.unshift({amount:selected,address:addr,time:new Date().toLocaleString()});renderOrders()};
+function renderOrders(){let box=$('#ordersList');if(!demoRequests.length)return;box.className='';box.innerHTML=demoRequests.map(o=>`<div class="list-item"><span class="status">DEMO ONLY</span><strong style="display:block;margin-top:9px">Rs. ${Number(o.amount).toLocaleString()}</strong><small>${o.address}</small><small>${o.time}</small><small>${tr('Not submitted to any service.','کسی سروس کو ارسال نہیں کیا گیا۔')}</small></div>`).join('')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>showPage(n.dataset.page));
+let role='customer';$('#roleBtn').onclick=()=>{let choice=prompt('Demo view: customer / rider / admin',role);if(!choice)return;choice=choice.toLowerCase();if(!['customer','rider','admin'].includes(choice)){toast('Choose customer, rider or admin');return}role=choice;if(role==='rider')showPage('riderPage');else if(role==='admin')showPage('adminPage');else showPage('homePage')};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBtn').style.display='block'});
+$('#installBtn').onclick=async()=>{if(!deferredInstall){toast(tr('Use your browser menu and choose Add to Home Screen.','براؤزر کے مینو سے Add to Home Screen منتخب کریں۔'));return}deferredInstall.prompt();deferredInstall=null};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+setLang();
+</script>
+</body></html>
